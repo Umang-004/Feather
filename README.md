@@ -4,6 +4,12 @@ A small, native desktop browser written in Rust. Feather uses the operating syst
 
 **v0.1 · Early preview · Windows and Linux x64**
 
+## Preview
+
+![Feather v0.1 native home screen](assets/feather-v0.1-home.jpg)
+
+Captured from the original Windows v0.1 executable.
+
 ## Features
 
 | Feature | What it does |
