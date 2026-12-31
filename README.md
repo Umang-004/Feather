@@ -1,54 +1,90 @@
 # Feather 🪶
 
-A small, native desktop browser written in Rust. Feather uses the operating system's web rendering engine and starts it only when a page needs it, keeping the native start screen light.
+A lightweight native desktop browser written in Rust. Feather uses system webviews rather than bundling a complete browser engine, keeping the download small and the native home screen responsive.
 
-**v0.1 · Early preview · Windows and Linux x64**
+**v0.4 · Windows x64 preview**
 
-## Preview
+![Feather v0.4 native interface](assets/v0.4/home.png)
 
-![Feather v0.1 native home screen](assets/feather-v0.1-home.jpg)
+## What's new in v0.4
 
-Captured from the original Windows v0.1 executable.
-
-## Features
-
-| Feature | What it does |
+| Feature | Description |
 |---|---|
-| Native dark interface | Lightweight desktop shell without a separate UI web renderer |
-| Vertical tabs | Navigate between open pages in a collapsible sidebar |
-| Address bar | Enter URLs or search with DuckDuckGo |
-| Split view | Open two pages side by side with a resizable divider |
-| Keyboard shortcuts | Open, close and switch tabs; focus the address bar and reload |
-| On-demand rendering | Initialise the system webview when a website is opened |
+| Redesigned window | Integrated dark title bar, native controls and more room for content |
+| Improved sidebar | Drag to reorder, collapsible pinned tabs, audio and sleeping indicators |
+| Address bar | Privacy shield, bookmark button and floating search (Ctrl+K) |
+| Focus mode | F11 hides the browser chrome; move to the top edge to reveal controls |
+| Resource panel | Memory snapshot, unloaded tabs, extensions and blocked requests |
+| Memory modes | Feather Lite, Balanced and Performance profiles |
+| Native dialogs | Dark confirmation and privacy dialogs |
 
-## Getting started
+![Feather v0.4 resource panel](assets/v0.4/resources.png)
 
-Download the original [v0.1 preview](https://github.com/Umang-004/Feather/releases/tag/v0.1).
+### Resource modes
 
-| Platform | Archive | Runtime |
+| Mode | Behaviour for hidden Medium-priority tabs |
+|---|---|
+| Balanced | Requests suspension when hidden and silent |
+| Feather Lite | Unloads immediately; can interrupt media and lose unsaved page changes |
+| Performance | Keeps existing views loaded and requests resume |
+
+High and On-demand tab priorities retain their individual policies. The resource panel reports summed working sets, which may count shared memory more than once.
+
+### Existing features
+
+- Vertical tabs, collapsible sidebar, DuckDuckGo search and resizable split view.
+- Pinned, duplicate and recently closed tabs, bookmarks, recent history and workspaces.
+- Manual memory saver and tab priorities.
+- Compatible unpacked Chromium extensions on Windows, with per-extension priorities.
+- Site icons and a bundled tracker-blocking list with a global privacy toggle. Per-site protection is **not** a v0.4 feature.
+- On-demand system webviews; native home screen does not need a live page renderer.
+
+![Feather v0.4 privacy dialog](assets/v0.4/dialog.png)
+
+## Download and run
+
+| Platform | Version | Download |
 |---|---|---|
-| Windows x64 | Feather-Windows-x64.zip | Microsoft Edge WebView2 Evergreen |
-| Linux x64 | Feather-Linux-x64.tar.gz | GTK 3 and WebKitGTK 4.1 |
+| Windows x64 | v0.4 | [Windows ZIP](https://github.com/Umang-004/Feather/releases/download/v0.4/Feather-0.4-Windows-x64.zip) |
+| Windows / Linux x64 | v0.1 | [Original preview](https://github.com/Umang-004/Feather/releases/tag/v0.1) |
 
-**Windows:** Extract the ZIP, keep `WebView2Loader.dll` beside `feather.exe`, install the [WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) if missing, then launch `feather.exe`.
+1. Download and extract the Windows ZIP into a folder.
+2. Keep `WebView2Loader.dll` next to `feather.exe`.
+3. Install [Microsoft Edge WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) if it is missing.
+4. Close older Feather instances before launching the new version; builds may share an engine profile. Run `feather.exe`.
 
-**Linux:** Extract the tar archive and run `./feather` from a graphical desktop session with compatible GTK 3 and WebKitGTK 4.1 libraries. See [dependencies](DEPENDENCIES.md) for details.
+For Linux v0.1 instructions, see [Dependencies](DEPENDENCIES.md). The v0.4 interface changes target Windows; no new Linux or macOS binary is included.
+
+### Keyboard shortcuts (Windows)
+
+| Shortcut | Action |
+|---|---|
+| Ctrl+T / Ctrl+W | Open / close tab |
+| Ctrl+L / Ctrl+K | Address / floating search |
+| Ctrl+R | Reload |
+| Ctrl+B | Toggle sidebar |
+| Ctrl+Tab | Cycle tabs |
+| Ctrl+Shift+P | Pin or unpin tab |
+| Ctrl+Shift+K / Ctrl+Shift+T | Duplicate / reopen closed tab |
+| Ctrl+D | Bookmark |
+| Ctrl+\\ | Toggle split view |
+| Ctrl+Shift+M | Resource panel |
+| F11 | Focus mode |
 
 ## Performance
 
-| Measurement | Windows x64 | Linux x64 |
-|---|---:|---:|
-| Compressed package | 235,573 bytes | 145,298 bytes |
-| Executable | 293,888 bytes | 307,992 bytes |
-| Empty-screen memory (sample) | 16.81 MB working set | 41.00 MB RSS |
+| Measurement | v0.4 Windows x64 |
+|---|---:|
+| Compressed package | 294,103 bytes |
+| Executable | 390,144 bytes |
+| Empty window working set | 13.23 MB |
+| Empty window private commit | 1.87 MB |
+| Unit tests | 10/10 passed |
 
-These are recorded prototype measurements, not guaranteed limits. The Windows idle sample used an earlier near-identical build with no renderer children. The system rendering engines are separately installed; loaded websites use additional memory. Two local Windows test pages used 194.49 MB private commit.
+These are original measured samples, not guarantees. The empty-window readings were taken on a hidden native home screen four seconds after launch, with no renderer children. A two-page smoke test reached 444.28 MB summed working sets across eight processes. Real sites require additional memory. The separately installed web engine is not included in the archive size.
 
-## Status and limitations
+## Status
 
-- Windows navigation and split rendering passed the original integration tests; Linux startup was checked, but live Linux navigation was not verified.
-- macOS is not included in this release.
-- This is a development preview. Tab sessions are in memory only; private windows, full permission/download controls, and broad compatibility testing are unfinished. Don't depend on this build for sensitive browsing.
-- The original v0.1 source snapshot is not available; the release preserves the original binary packages rather than mislabelling later source.
+Feather is an early preview, not a production-ready browser. Windows integration tests passed. The original v0.4 archive is preserved; matching source was not found, so newer code is not mislabelled as v0.4. Private browsing, full download/permission controls, session persistence and broader compatibility testing are unfinished.
 
-[Dependencies](DEPENDENCIES.md) · [Changelog](CHANGELOG.md) · [SHA-256 checksums](SHA256SUMS)
+[Release notes](https://github.com/Umang-004/Feather/releases/tag/v0.4) · [Changelog](CHANGELOG.md) · [Dependencies](DEPENDENCIES.md) · [SHA-256 checksums](SHA256SUMS)
