@@ -1,5 +1,41 @@
 # Changelog
 
+## v0.8.0 — Windows preview
+
+- Open a background tab beside the current tab; replace a split pane without closing the displaced tab.
+- Swap sides and preserve focus; close split while retaining tabs.
+- Remember divider positions per workspace.
+- Add optional, default-off session restoration, retaining tab order, pins, priorities, workspaces and split metadata.
+- Restore visible pages only; hidden restored tabs stay unloaded until selected, even at High priority.
+- 19 unit tests and two isolated Windows integration runs passed.
+- Original Windows x64 ZIP: 294,482 bytes; no new Linux or macOS package.
+
+Session restoration stores eligible browsing addresses locally in plaintext; turning it off deletes the snapshot. Full manual quit/relaunch, display-scaling tests and broader compatibility testing remain open.
+
+## v0.7.2 — Development milestone
+
+- Suppress repeated On-demand confirmation after two accepted warnings; persist the preference. Cancellation does not count.
+
+## v0.7.1 — Development milestone
+
+- Simplified tab priority menu with direct choices and a checkmark for the selected priority.
+
+## v0.7 — Development milestone
+
+- Native dark menus, anchored main menu and tab context actions.
+- Local address suggestions from bookmarks/history and hover labels.
+
+## v0.6 — Development milestone
+
+- Private resident RAM reporting alongside summed working sets.
+- Improved background-tab memory handling and reduced unnecessary redraws.
+- Ctrl+A in address and floating search fields.
+
+## v0.5 — Development milestone
+
+- Per-origin Feather Shield settings: Balanced, Strict, Compatibility, temporary pause and off.
+- Built-in ad/tracker filtering and cosmetic rules.
+
 ## v0.4 — Windows preview
 
 - Integrated dark title bar and native window controls.
