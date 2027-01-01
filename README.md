@@ -1,66 +1,81 @@
 # Feather 🪶
 
-A lightweight native desktop browser written in Rust. Feather uses system webviews rather than bundling a full browser engine, keeping the download small and the native home screen responsive.
+A lightweight native desktop browser written in Rust. Feather uses system webviews instead of bundling a full browser engine, keeping the download small and delaying page-renderer startup until needed.
 
-**v0.8.0 · Windows x64 preview**
+**v0.10.2 · Windows x64 preview**
 
-[Download Windows v0.8.0](downloads/Feather-0.8.0-Windows-x64.zip) · [Changelog](CHANGELOG.md) · [Dependencies](DEPENDENCIES.md) · [SHA-256 checksums](SHA256SUMS)
+[Download Windows v0.10.2](downloads/Feather-0.10.2-Windows-x64.zip) · [Changelog](CHANGELOG.md) · [Dependencies](DEPENDENCIES.md) · [SHA-256 checksums](SHA256SUMS)
 
-## What's new in v0.8
+![Feather native home screen, v0.10.0](assets/v0.10.0/home.png)
 
-| Feature | Description |
+## What's new
+
+| Version | Highlights |
 |---|---|
-| Split placement | Right-click a background tab and select **Open beside current tab**; an existing split replaces the opposite pane without closing its tab. |
-| Swap sides | Swap panes while retaining focus on the same page, or close the split without closing its tabs. |
-| Workspace layouts | Each workspace remembers its own split divider position. |
-| Session restoration | An opt-in setting restores workspaces, tabs, pinned groups, priorities, split pairs and active pane. |
-| Lazy restoration | Only visible pages load initially. Hidden tabs wait until selected, even when marked High priority. |
+| **v0.10.2** | Experimental YouTube ad filtering in Balanced and Strict, with a targeted local-player test. |
+| v0.10.1 | Redesigned Resources panel: separate memory cards, individual stats, highlighted mode and a Free memory button that is disabled when no eligible tabs can be unloaded. |
+| v0.10.0 | Refreshed native home screen, Shield 2.0, expanded bundled filter lists, extension pause/resume and 1- or 10-minute activation, smaller repaint regions and refined memory targets. |
+| v0.9.0 | Private windows, native Downloads, Find in page, per-site zoom and Settings. |
+| v0.8.0 | Split placement and swapping, per-workspace dividers, optional session restore with lazy background loading. |
 
-### Restoring a session
+v0.9.0, v0.10.0 and v0.10.1 are development milestones; the current public package is v0.10.2.
 
-Enable **⋯ → Restore previous session** to keep your workspace between launches. It is off by default. Feather saves eligible web addresses locally, including query strings and fragments, in an unencrypted session snapshot. It does not restore page contents, form data, playback position or back/forward history. Disabling restoration deletes the saved snapshot; bookmarks and engine profile data are separate.
+## Feather Shield
 
-### Improvements since v0.4
+Shield 2.0 uses a bundled list of 83 advertising and 59 tracker domains, selected cosmetic rules, and additional frame/popup handling. Each site setting is scoped to its scheme, host and port.
 
-| Development milestone | Changes included in v0.8 |
+| Mode | Behaviour |
 |---|---|
-| v0.5 | Per-origin Feather Shield with Balanced, Strict, Compatibility, temporary pause and off; ad/tracker filtering and cosmetic rules. |
-| v0.6 | Private resident RAM reporting alongside summed working sets, better background-tab memory handling, less unnecessary repainting, Ctrl+A in address and floating search. |
-| v0.7–0.7.2 | Dark menus, tab context actions, local bookmark/history suggestions, hover labels, direct tab priorities and fewer repeated On-demand confirmations. |
+| Balanced | Default ad/tracker filtering and common cosmetic rules. |
+| Strict | Additional script and overlay filtering; may break legitimate sites. |
+| Compatibility | Allows known advertising resources and disables cosmetic filters, while retaining known tracker blocking. |
+| Pause 10 min | Temporarily suspends filtering for the current origin. |
+| Off for site | Disables site-specific Feather filtering until changed. |
 
-These intermediate versions were development milestones, not additional published releases. Feather Shield is a limited built-in filter, not an anonymity or comprehensive security tool. Strict filtering can break legitimate sites.
+v0.10.2 adds experimental YouTube-specific filtering for supported top-level pages, without blocking video-stream hosts. Compatibility, Pause and Off disable it on that origin after reload. Some ads may still play, including unskippable and in-stream ads. Local WebView2 fixtures were tested; live YouTube coverage and performance are not verified. Feather's filter is limited and is not an anonymity or comprehensive security tool.
 
-## Core features
+![Feather Shield, v0.10.0 local test](assets/v0.10.0/shield.png)
 
-- Native interface, vertical tabs, compact sidebar and workspaces.
-- Pinned, duplicate and recently closed tabs; bookmarks and recent history.
-- Address/search bar with DuckDuckGo and local suggestions; focus mode and resizable split view.
-- On-demand system webviews, manual memory saver, tab priorities and resource panel.
-- Compatible unpacked Chromium extensions on Windows, with individual priorities.
-- Per-site Shield controls and bundled advertising/tracker filters on Windows.
+## Everyday browsing
 
-| Resource mode | Behaviour for hidden Medium-priority tabs |
+- Vertical tabs, compact sidebar, pinned groups, local address suggestions, bookmarks and recent history.
+- Workspaces, resizable split view, side swapping and active-pane navigation.
+- Optional session restoration: tabs, pins, priorities, workspace layouts and split pairs; only the visible page or pair loads initially.
+- Separate private windows using WebView2 InPrivate mode, with session restoration and extensions disabled.
+- WebView2 native downloads and find panels, per-origin zoom, and Settings.
+- Compatible unpacked Chromium extensions on Windows, with per-extension priorities and timed activation.
+
+Session restore is off by default. If enabled, eligible web addresses (including query strings and fragments) are saved locally in plaintext. Form contents and playback state are not restored. Disable restore to delete the saved snapshot. Private windows do not hide network traffic or erase downloaded files.
+
+[Settings preview (v0.9.0)](assets/v0.9.0/settings.png)
+
+## Resource management
+
+| Mode | Hidden Medium-priority tabs |
 |---|---|
-| Balanced | Requests suspension and lower memory usage when hidden and silent. |
-| Feather Lite | Unloads hidden Medium tabs immediately; can interrupt media and lose unsaved page changes. |
+| Balanced | Requests suspension and a lower memory target for hidden, silent tabs. |
+| Feather Lite | Unloads immediately, including playing media; unsaved changes can be lost. |
 | Performance | Keeps existing views loaded and requests resume. |
 
-High and On-demand priorities retain their individual policies.
+High and On-demand priorities retain their individual policies. Free memory excludes visible panes and is only available when eligible hidden Medium tabs exist. Private RAM shows exclusive resident memory where available; summed working sets may include shared memory multiple times.
+
+![Resources panel example values, v0.10.1](assets/v0.10.1/resources.png)
 
 ## Download and run
 
 | Platform | Version | Download |
 |---|---|---|
+| Windows x64 | **v0.10.2** | [Windows ZIP](downloads/Feather-0.10.2-Windows-x64.zip) |
 | Windows x64 | v0.8.0 | [Windows ZIP](downloads/Feather-0.8.0-Windows-x64.zip) |
 | Windows x64 | v0.4 | [Windows preview](https://github.com/Umang-004/Feather/releases/tag/v0.4) |
 | Windows / Linux x64 | v0.1 | [Original preview](https://github.com/Umang-004/Feather/releases/tag/v0.1) |
 
-1. Download and extract the entire Windows ZIP.
+1. Download and extract the Windows ZIP.
 2. Keep `WebView2Loader.dll` beside `feather.exe`.
-3. Install [Microsoft Edge WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) if needed.
-4. Close older Feather instances first, since builds may share an engine profile. Run `feather.exe`.
+3. Install [Microsoft Edge WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) if missing.
+4. Close older Feather instances because builds may share an engine profile, then run `feather.exe`.
 
-The v0.8.0 archive is Windows-only. Earlier Linux v0.1 instructions are in [Dependencies](DEPENDENCIES.md). No matching Linux or macOS v0.8 package has been verified.
+The v0.10.2 preview is Windows-only. Earlier Linux v0.1 setup remains in [Dependencies](DEPENDENCIES.md); there is no verified new Linux or macOS package.
 
 ### Keyboard shortcuts (Windows)
 
@@ -68,41 +83,44 @@ The v0.8.0 archive is Windows-only. Earlier Linux v0.1 instructions are in [Depe
 |---|---|
 | Ctrl+T / Ctrl+W | Open / close tab |
 | Ctrl+L / Ctrl+K | Address / floating search |
-| Ctrl+A | Select all text in address or search |
-| Ctrl+R | Reload |
-| Ctrl+B | Toggle sidebar |
+| Ctrl+A | Select all address or search text |
+| Ctrl+R / Ctrl+B | Reload / toggle sidebar |
 | Ctrl+Tab | Cycle tabs |
-| Ctrl+Shift+P | Pin or unpin tab |
+| Ctrl+Shift+P | Pin / unpin |
 | Ctrl+Shift+K / Ctrl+Shift+T | Duplicate / reopen closed tab |
 | Ctrl+D | Bookmark |
 | Ctrl+\\ | Toggle split view |
-| Ctrl+Shift+M | Resource panel |
-| F11 | Focus mode |
+| Ctrl+Shift+M / F11 | Resources / Focus mode |
+| Ctrl+, | Settings |
+| Ctrl+F / Ctrl+J | Find / Downloads (loaded page) |
+| Ctrl+Shift+N | Private window |
+| Ctrl++ / Ctrl+- / Ctrl+0 | Zoom in / out / reset |
 
-## Performance
+## Size and testing
 
-The Windows x64 package is **294,482 bytes compressed** (294.5 KB); the executable and included loader total **590,448 bytes** extracted, excluding the installed WebView2 runtime.
+| Measurement | v0.10.2 Windows x64 |
+|---|---:|
+| Compressed ZIP | 296,770 bytes |
+| Executable | 442,368 bytes |
+| Extracted files, including loader | 603,248 bytes |
+| Unit tests | 22/22 passed |
 
-| Scenario | v0.7.2 private / summed (MB) | v0.8.0 private / summed (MB) | v0.8 live views |
+The original archive was verified against its packaged executable and loader. An isolated Windows integration run passed, covering Shield, icons, workspaces, split view, session restoration, extensions, focus, Resources, zoom, Settings, Downloads, Find and private profiles.
+
+### Earlier memory samples (v0.10.0)
+
+| Scenario | v0.9.0 private / summed (MB) | v0.10.0 Balanced | v0.10.0 Lite |
 |---|---:|---:|---:|
-| Native home | 1 / 14 | 1 / 14 | 0 |
-| One local page | 74 / 350 | 74 / 349 | 1 |
-| Two local pages | 89 / 420 | 82 / 411 | 2 |
-| Home after closing both | 2 / 23 | 2 / 23 | 0 |
-| Ten restored tabs, two visible | — | 88 / 412 | 2 |
+| Native home | 1 / 14 | 1 / 13 | 1 / 13 |
+| Local page | 74 / 394 | 78 / 399 | 74 / 387 |
+| Split | 90 / 456 | 93 / 470 | 91 / 447 |
+| Home after closing both | 2 / 23 | 2 / 23 | 2 / 23 |
+| Ten restored tabs, two visible | 88 / 463 | 89 / 464 | 90 / 465 |
 
-Preliminary hidden-window samples, one run per version, 60 seconds per stage, separate WebView2 profiles and local fixtures. Private resident RAM counts exclusive resident pages; summed working sets may count shared pages multiple times. These are not general browsing or video memory guarantees. All eight hidden restored tabs made zero page requests in the test.
-
-**Validation:** 19 unit tests and two isolated Windows integration runs passed, including split focus, swapping, session validation, save/load and deletion on opt-out. A full manual quit/relaunch, scaled/narrow display checks, repeated benchmarks and cross-platform testing remain open.
-
-## Earlier interface previews
-
-The following screenshots are from the published v0.4 build, not v0.8.
-
-![Feather v0.4 native interface](assets/v0.4/home.png)
-
-[Resource panel](assets/v0.4/resources.png) · [Privacy dialog](assets/v0.4/dialog.png) · [Original v0.1 home screen](assets/feather-v0.1-home.jpg)
+Single hidden-window runs using local fixtures and 12-second stages. These measurements are from earlier builds, not v0.10.2 benchmarks or guarantees for real browsing. The WebView2 runtime is separate from the download.
 
 ## Status
 
-Feather is an early preview. Private browsing, dedicated download/permission controls and wider compatibility checks are unfinished in v0.8. The original packaged build is preserved; the current development source is newer, so it is not presented as v0.8 source.
+Feather remains a preview. Cross-platform parity, comprehensive permission and download controls, accessibility and broader website compatibility need more testing. The repository distributes packaged builds and documentation; it does not currently include application source.
+
+[Earlier v0.4 interface](assets/v0.4/home.png) · [Original v0.1 home screen](assets/feather-v0.1-home.jpg)

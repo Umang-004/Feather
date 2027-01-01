@@ -1,5 +1,33 @@
 # Changelog
 
+## v0.10.2 — Windows preview
+
+- Experimental YouTube-specific filtering in Balanced and Strict for supported top-level pages.
+- Compatibility, Pause and Off disable YouTube rules after reload; video stream hosts are not blocked.
+- 22 unit tests passed and Windows smoke integration passed. Local test fixture coverage only; live YouTube effectiveness remains unverified.
+- Original Windows x64 ZIP: 296,770 bytes; 603,248 bytes extracted excluding WebView2.
+
+## v0.10.1 — Development milestone
+
+- Redesigned Resources panel with separate private RAM and summed working set cards, individual statistics and current mode.
+- Disable Free memory when no hidden loaded Medium tabs are eligible; memory policies unchanged.
+- 21 tests passed.
+
+## v0.10.0 — Development milestone
+
+- Refreshed renderer-free native home screen and quick actions.
+- Targeted native hover repaint improvements and smaller temporary paint buffers.
+- Shield 2.0: 142 bundled ad/tracker domains, improved overlay filtering, iframe/popup protection and separate statistics.
+- Pause/resume managed extensions; 1- or 10-minute on-demand activation and remaining-time display.
+- Lower WebView2 memory targets for eligible tabs in Lite mode.
+- 21 unit tests and Windows integration checks passed.
+
+## v0.9.0 — Development milestone
+
+- WebView2 Find and Downloads panels.
+- Separate InPrivate windows, per-origin zoom and Settings.
+- 20 unit tests and isolated Windows checks passed.
+
 ## v0.8.0 — Windows preview
 
 - Open a background tab beside the current tab; replace a split pane without closing the displaced tab.
